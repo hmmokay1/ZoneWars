@@ -1,0 +1,104 @@
+# Configure these three distinct worlds before enabling queue access.
+# The template is never used for play. Runtime is regenerated from it after a match.
+worlds:
+  lobby: lobby
+  template: storm_template
+  runtime: storm_arena
+
+arena:
+  # Inclusive world-coordinate limits. The largest square border must fit wholly inside them.
+  bounds:
+    min: { x: -160, y: 0, z: -160 }
+    max: { x: 160, y: 255, z: 160 }
+  border:
+    # Center of the native square WorldBorder and initial diameter.
+    center-x: 0.0
+    center-z: 0.0
+    diameter: 128.0
+  vertical:
+    min-y: 1
+    max-y: 255
+    max-underground-depth: 48
+    warning-seconds: 8
+  minimum-spawn-separation: 12.0
+  spawn-search-attempts: 500
+  # Safe spawn points; configured chunks are loaded during preparation.
+  # If empty, only already-loaded chunks are searched. Format: - { x: 0.5, y: 64, z: 0.5 }
+  spawns: []
+  # Existing chest blocks in runtime/template; plugin GUI is the only player access path.
+  # Add 8-12 locations. Format: - { x: 12, y: 64, z: -20 }
+  loot-chests: []
+
+lobby-items:
+  # Human inventory slot numbers (1-36).
+  kit-editor-slot: 9
+  queue-slot: 5
+citizens:
+  # Optional NPC ID for queue toggle; -1 disables Citizens integration.
+  queue-npc-id: -1
+
+queue:
+  minimum-players: 2
+  maximum-players: 8
+  countdown-seconds: 30
+  grace-seconds: 10
+  ending-seconds: 10
+  max-match-seconds: 1800
+
+# Runtime test mode does not change server authentication or persist across restarts.
+test-mode:
+  queue-countdown-seconds: 5
+  # Match phase waits/transitions are scaled to 10%; allowed range is 5%-100%.
+  phase-timing-scale: 0.1
+
+kit:
+  # Kit quantities and enchantments are canonical and fixed. Wood is always Oak Logs.
+  wood-material: OAK_LOG
+
+loot:
+  per-player-limit: 3
+  allow-duplicate-effects: false
+  # Relative weights (zero disables an entry).
+  potions:
+    STRENGTH: 30
+    SPEED: 30
+    HEALTH: 25
+    WEAVING: 15
+    OAK_LOG: 15
+
+storm:
+  expansions:
+    increment: 24.0
+    interval-seconds: 120
+    transition-seconds: 12
+    max-expansions: 8
+    grace-before-shrink-seconds: 10
+  # Wait and shrink durations are seconds; damage values are hearts per second.
+  phases:
+    - { wait: 90, diameter: 240.0, duration: 60, damage-hearts-per-second: 0.5 }
+    - { wait: 90, diameter: 160.0, duration: 60, damage-hearts-per-second: 1.0 }
+    - { wait: 75, diameter: 96.0, duration: 45, damage-hearts-per-second: 1.5 }
+    - { wait: 60, diameter: 48.0, duration: 40, damage-hearts-per-second: 2.0 }
+    - { wait: 45, diameter: 32.0, duration: 30, damage-hearts-per-second: 3.0 }
+  moving:
+    speed-blocks-per-second: 2.0
+    rotations: 3
+    waypoint-min-distance: 16.0
+    waypoint-max-distance: 32.0
+  final:
+    diameter: 4.0
+    duration-seconds: 60
+    damage-hearts-per-second: 4.0
+    damage-increase-hearts-per-15-seconds: 0.5
+  cleanup:
+    interval-seconds: 120
+    batch-size: 64
+  underground-damage-hearts-per-second: 1.0
+  outside-damage-hearts-per-second: 0.5
+  border-damage-buffer: 0.0
+
+messages:
+  prefix: '&8[&bZoneWars&8] '
+  queue-joined: '&aYou joined the queue. Players: {players}/{max}'
+  queue-left: '&eYou left the queue.'
+  winner: '&6{winner} wins ZoneWars!'

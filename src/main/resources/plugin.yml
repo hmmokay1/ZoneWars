@@ -1,0 +1,24 @@
+name: ZoneWars
+version: 1.0.0
+main: com.stormroyale.StormRoyalePlugin
+api-version: '1.21'
+softdepend: [Citizens]
+description: Solo ZoneWars minigame for Paper and compatible Purpur servers.
+commands:
+  queue:
+    description: Join or leave the ZoneWars queue or reopen its vote.
+    usage: /queue [vote]
+    permission: stormroyale.queue
+  stormadmin:
+    description: Inspect or administer ZoneWars.
+    usage: /stormadmin <status|reload|reset|testmode|arena>
+permissions:
+  stormroyale.queue:
+    description: Join and leave the ZoneWars queue.
+    default: true
+  stormroyale.admin:
+    description: View status, reload while idle, and reset ZoneWars.
+    default: op
+  stormroyale.admin.testmode:
+    description: Toggle isolated ZoneWars test mode and participate in test matches.
+    default: op
